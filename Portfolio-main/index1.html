@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amazon Registration</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f2f2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  .register-container {
+    background: #fff;
+    padding: 25px 40px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    width: 320px;
+  }
+  h2 {
+    color: #111;
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+  input[type=text], input[type=password], input[type=email] {
+    width: 100%;
+    padding: 10px;
+    margin: 6px 0 15px 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+  button {
+    width: 100%;
+    background-color: #f0c14b;
+    border: 1px solid #a88734;
+    color: #111;
+    padding: 10px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+  button:hover {
+    background-color: #e2b33b;
+  }
+  .error {
+    color: red;
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+
+<div class="register-container">
+  <h2>Create account</h2>
+  <label>Your name</label>
+  <input type="text" id="name" placeholder="First and last name">
+  <div id="nameError" class="error"></div>
+
+  <label>Email or mobile number</label>
+  <input type="text" id="email">
+  <div id="emailError" class="error"></div>
+
+  <label>Password</label>
+  <input type="password" id="password" placeholder="At least 6 characters">
+  <div id="passError" class="error"></div>
+
+  <label>Re-enter password</label>
+  <input type="password" id="confirm">
+  <div id="confirmError" class="error"></div>
+
+  <button onclick="validate()">Create your Amazon account</button>
+</div>
+
+<script>
+function validate() {
+  let name = document.getElementById("name").value.trim();
+  let email = document.getElementById("email").value.trim();
+  let password = document.getElementById("password").value.trim();
+  let confirm = document.getElementById("confirm").value.trim();
+
+  let valid = true;
+
+  // Reset error messages
+  document.querySelectorAll('.error').forEach(e => e.textContent = "");
+
+  // Name validation (1–50 chars)
+  if (name.length < 1 || name.length > 50) {
+    document.getElementById("nameError").textContent = "Name must be 1–50 characters.";
+    valid = false;
+  }
+
+  // Email or mobile validation
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const phoneRegex = /^\d{10}$/;
+  if (!emailRegex.test(email) && !phoneRegex.test(email)) {
+    document.getElementById("emailError").textContent = "Enter a valid email or 10-digit mobile number.";
+    valid = false;
+  }
+
+  // Password validation (6–20 chars)
+  if (password.length < 6 || password.length > 20) {
+    document.getElementById("passError").textContent = "Password must be 6–20 characters.";
+    valid = false;
+  }
+
+  // Confirm password match
+  if (password !== confirm) {
+    document.getElementById("confirmError").textContent = "Passwords do not match.";
+    valid = false;
+  }
+
+  if (valid) {
+    alert("✅ Registration successful (test only)");
+  }
+}
+</script>
+
+</body>
+</html>
